@@ -31,3 +31,9 @@ each of the above calls should return a ticket number. use
     r:ticketNumber
 
 to retrieve the result.
+
+to attempt to gracefully shutdown a socket use:
+
+    s:tcp:close:socketName
+
+(this will close the socket forcefully if it fails to go quietly)
