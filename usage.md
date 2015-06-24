@@ -1,6 +1,7 @@
 # Usage
 
 testing for presence in arma is done by running the following SQF line: 
+
     hint ("a32s" callExtension "version");
 
 or
@@ -13,11 +14,14 @@ to retrieve API version use
 Both these bits of information are displayed at the top of the screen when launching the debugconsole.
 
 To create a new stream socket call the extension with the following parameter:
+
     s:tcp:new:socketName
 
 To send data use: 
+
     s:tcp:send:socketName:hello world
 
 To recieve data use:
+
     s:tcp:recv:socketName
 
