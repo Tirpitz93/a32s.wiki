@@ -5,6 +5,7 @@ testing for presence in arma is done by running the following SQF line:
     hint ("a32s" callExtension "version");
 
 or
+
     hint ("a32s" callExtension "s:version");
 
 to retrieve API version use
@@ -25,3 +26,8 @@ To recieve data use:
 
     s:tcp:recv:socketName
 
+each of the above calls should return a ticket number. use
+ 
+    r:ticketNumber
+
+to retrieve the result.
