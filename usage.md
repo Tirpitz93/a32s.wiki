@@ -1,39 +1,42 @@
-# Usage
+# using
 
-testing for presence in arma is done by running the following SQF line: 
+## making a call
 
-    hint ("a32s" callExtension "version");
+   "a32s" callExtension "version"
+    
+This sqf command will return the base version of the extension.
 
-or
+## handling the returned data.
+Because of the limitations on how arma calls the extension. all calls beginning with s: will only return the ticket number they are linked to. to retrieve the actual result us the call "r:tickNumber", where ticketNumber is the number returned from the call you want to retrieve. 
 
-    hint ("a32s" callExtension "s:version");
+all returns are prefixed with either a "0:" or "1:" depending on whether a multipart return is required.
+Example time:
 
-to retrieve API version use
+     "a32s" callExtension "s:tcp:new:test"
 
-    hint ("a32s" callExtension "s:APIVersion");
+will return an integer (lets assume this si the first call so it should return 1).
+to check whether the socket was created succsesfully call the following sqf:
 
-Both these bits of information are displayed at the top of the screen when launching the debugconsole.
+     "a32s" callExtension "r:1"
 
-To create a new stream socket call the extension with the following parameter:
+This will return a status message. Hopefully 
 
-    s:tcp:new:socketName
+    "socket created". 
 
-To send data use: 
+ Version  2 or greater of the api wil prefix all returns with a second "0:" if successful or a "1" if there was an error. This will make it easy to check whether a call was succesfull from arma.
 
-    s:tcp:send:socketName:hello world
+This is all really nice but what happens when 
 
-To recieve data use:
+    "s:tcp:recv:test" 
 
-    s:tcp:recv:socketName
+tries to return a larger amount of data than fits in the arma 3 buffer? well the return message will be prefixed with a 
 
-each of the above calls should return a ticket number. use
- 
-    r:ticketNumber
+    "1:<totalPacketNumber>:<currentPacketNumber>:"
 
-to retrieve the result.
+ where totalPacketNumber is the total number of packets associated with a ticket. and currentPacketNumber is the packet currently being returned both these values are of the type int.
+so an example return could be:
 
-to attempt to gracefully shutdown a socket use:
+     1:3:1:this is the first part of a 3 part message
 
-    s:tcp:close:socketName
 
-(this will close the socket forcefully if it fails to go quietly)
+
