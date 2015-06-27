@@ -1,4 +1,5 @@
 # A32S Wiki
 
 * [[setup]]
-* [[usage]]
+* [[usage]] - Basic usage guide
+* [[Calls]] - List of support calls
