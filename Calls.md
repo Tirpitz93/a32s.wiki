@@ -1,6 +1,6 @@
 
-     s:                                   //send data to extension (create new ticket)
-       tcp                                //streamsocket related functions
+     s                                   //send data to extension (create new ticket)
+       :tcp                                //streamsocket related functions
            :new                           //create new socket
                :socketname                //the identifier of the socket you wish to create
            :Send                          //send data to socket
@@ -34,4 +34,4 @@
     
 * Datatosend is only required for send and srecv. 
 * Socketname must be a block title in the ini file that corresponds to a socket config. This will also become the sockets identifier for Arma.
-* if datatosend is quoted (" or ') no escaping is not necessary, otherwise use (\) to escape special characters, currently (:) is the deliminator for calls and must excaped if it occurs in any field.
+* if datatosend is quoted (" or ') no escaping is not necessary, otherwise use (\\) to escape special characters, currently (:) is the deliminator for calls and must escaped if it occurs in any field.
